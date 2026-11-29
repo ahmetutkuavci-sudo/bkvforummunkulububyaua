@@ -14005,7 +14005,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                 kart('', '📈 Ort. Hazırlık', germ.length ? '%' + fmt(germ.reduce((a, b) => a + b, 0) / germ.length) : '—', germ.length + ' kayıttan');
             // Takvim
             const say = AYK.map((_, i) => tum.filter(s => ekimdeMi(s, i + 1)).length), mx = Math.max.apply(null, say) || 1;
-            $('sd-takvim').innerHTML = tum.length ? '<div class="sd-months">' + say.map((n, i) => '<div class="sd-mcol' + (i + 1 === ay ? ' now' : '') + '"><div class="sd-mc">' + (n || '') + '</div><div class="sd-mbar" style="height:' + (n ? Math.max(6, n / mx * 80) : 3) + 'px; opacity:' + (n ? 1 : 0.25) + '"></div><div class="sd-mn">' + AYK[i] + '</div></div>').join('') + '</div>' : '<div class="ur-empty">Tohum ekledikçe ekim takvimi burada oluşur.</div>';
+            $('sd-takvim').innerHTML = tum.length ? '<div class="sd-months">' + say.map((n, i) => '<div class="sd-mcol' + (i + 1 === ay ? ' now' : '') + '"><div class="sd-mc">' + (n || '') + '</div><div class="sd-mbar" style="height:' + (n ? Math.max(6, n / mx * 80) : 3) + 'px; opacity:' + (n ? 1 : 0.25) + '"></div><div class="sd-mn">' + AYK[i] + '</div></div>').join('') + '</div>' : '<div class="ur-empty">Gündem ekledikçe konferans takvimi burada oluşur.</div>';
             // Kategori filtresi
             const fc = $('sd-f-cat'); if (fc.options.length === 1) KATEGORI.forEach(k => { const o = document.createElement('option'); o.textContent = k; fc.appendChild(o); });
             // Liste
