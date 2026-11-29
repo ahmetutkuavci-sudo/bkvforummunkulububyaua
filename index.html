@@ -64,14 +64,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 📱 PWA (Progressive Web App) Desteği -->
     <link rel="manifest" id="pwa-manifest" href="data:application/manifest+json,%7B%7D">
-    <script>(function(){try{var m={name:"BKV MUN & Forum Kulübü",short_name:"BKV MUN",description:"MUN / Forum Kulübü Bilgi ve Yönetim Paneli",start_url:location.pathname,scope:"/",display:"standalone",background_color:"#fff5f5",theme_color:"#b91c28",icons:[{src:"data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2715%27%20fill=%27%23b91c1c%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.4%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2732%27%20cy=%2733%27%20r=%2715%27/%3E%3Cellipse%20cx=%2732%27%20cy=%2733%27%20rx=%276%27%20ry=%2715%27/%3E%3Cpath%20d=%27M17%2033H47M19.5%2025H44.5M19.5%2041H44.5%27/%3E%3C/g%3E%3Cg%20fill=%27%23fff%27%3E%3Ccircle%20cx=%2720%27%20cy=%2711%27%20r=%271.8%27/%3E%3Ccircle%20cx=%2732%27%20cy=%278%27%20r=%272.2%27/%3E%3Ccircle%20cx=%2744%27%20cy=%2711%27%20r=%271.8%27/%3E%3C/g%3E%3C/svg%3E",sizes:"any",type:"image/svg+xml",purpose:"any"}]};var l=document.getElementById("pwa-manifest");if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));}catch(e){}})();</script>
+    <script>(function(){try{var m={name:"BKV MUN & Forum Kulübü",short_name:"BKV MUN",description:"MUN / Forum Kulübü Bilgi ve Yönetim Paneli",start_url:location.pathname,scope:"/",display:"standalone",background_color:"#fff5f5",theme_color:"#b91c28",icons:[{src:new URL("Logo.jpg",location.href).href,sizes:"any",type:"image/jpeg",purpose:"any"}]};var l=document.getElementById("pwa-manifest");if(l)l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));}catch(e){}})();</script>
     <meta name="theme-color" content="#b91c28">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="BKV MUN">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2715%27%20fill=%27%23b91c1c%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.4%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2732%27%20cy=%2733%27%20r=%2715%27/%3E%3Cellipse%20cx=%2732%27%20cy=%2733%27%20rx=%276%27%20ry=%2715%27/%3E%3Cpath%20d=%27M17%2033H47M19.5%2025H44.5M19.5%2041H44.5%27/%3E%3C/g%3E%3Cg%20fill=%27%23fff%27%3E%3Ccircle%20cx=%2720%27%20cy=%2711%27%20r=%271.8%27/%3E%3Ccircle%20cx=%2732%27%20cy=%278%27%20r=%272.2%27/%3E%3Ccircle%20cx=%2744%27%20cy=%2711%27%20r=%271.8%27/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2715%27%20fill=%27%23b91c1c%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.4%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2732%27%20cy=%2733%27%20r=%2715%27/%3E%3Cellipse%20cx=%2732%27%20cy=%2733%27%20rx=%276%27%20ry=%2715%27/%3E%3Cpath%20d=%27M17%2033H47M19.5%2025H44.5M19.5%2041H44.5%27/%3E%3C/g%3E%3Cg%20fill=%27%23fff%27%3E%3Ccircle%20cx=%2720%27%20cy=%2711%27%20r=%271.8%27/%3E%3Ccircle%20cx=%2732%27%20cy=%278%27%20r=%272.2%27/%3E%3Ccircle%20cx=%2744%27%20cy=%2711%27%20r=%271.8%27/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="Logo.jpg">
+    <link rel="icon" type="image/jpeg" href="Logo.jpg">
     <title>BKV MUN / Forum Kulübü Bilgi ve Yönetim Paneli</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -4103,7 +4103,7 @@ body.ui-modern.ui-fresh #main-sidebar {
             <!-- Sağ: form paneli -->
             <main class="lg-formside">
                 <div class="lg-card">
-                    <div class="lg-banner-wrap"><div class="lg-emblem"><svg role="img" aria-label="BKV MUN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#b91c28"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="33" r="15"/><ellipse cx="32" cy="33" rx="6" ry="15"/><path d="M17 33H47M19.5 25H44.5M19.5 41H44.5"/></g><g fill="#fff"><circle cx="20" cy="11" r="1.8"/><circle cx="32" cy="8" r="2.2"/><circle cx="44" cy="11" r="1.8"/></g></svg><div><b>BKV MUN &amp; FORUM</b><span>KULÜBÜ · Eagle Ai</span></div></div></div>
+                    <div class="lg-banner-wrap"><img class="lg-banner" src="Login Screen.png" alt="BKV MUN &amp; Forum Kulübü · Eagle Ai" onerror="this.parentNode.style.display='none';"></div>
 
                     <!-- GİRİŞ -->
                     <div id="login-section" class="lg-section">
@@ -4207,7 +4207,7 @@ body.ui-modern.ui-fresh #main-sidebar {
         <div id="lg-layout-classic">
         <div class="login-box glass">
            <div id="login-section">
-                <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2715%27%20fill=%27%23b91c1c%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.4%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2732%27%20cy=%2733%27%20r=%2715%27/%3E%3Cellipse%20cx=%2732%27%20cy=%2733%27%20rx=%276%27%20ry=%2715%27/%3E%3Cpath%20d=%27M17%2033H47M19.5%2025H44.5M19.5%2041H44.5%27/%3E%3C/g%3E%3Cg%20fill=%27%23fff%27%3E%3Ccircle%20cx=%2720%27%20cy=%2711%27%20r=%271.8%27/%3E%3Ccircle%20cx=%2732%27%20cy=%278%27%20r=%272.2%27/%3E%3Ccircle%20cx=%2744%27%20cy=%2711%27%20r=%271.8%27/%3E%3C/g%3E%3C/svg%3E" alt="BKV MUN" style="width: 96px; height: 96px; display: block; margin: 0 auto 14px auto; border-radius: 22px;">
+                <img src="Login Screen.png" alt="Logo" style="width: 350px; display: block; margin: 0 auto 15px auto; border-radius: 15px; max-width: 90%; height: auto;" onerror="this.style.display='none';">
                 <h1 style="color: #9b1001; text-shadow: 2px 2px 4px rgba(255,255,255,0.9); margin-bottom: 5px;">SİSTEM GİRİŞİ</h1>
                 <p style="color: #bd1402; margin-top: 0; font-size: 14px; text-shadow: 1px 1px 2px rgba(255,255,255,0.9); font-weight: bold; margin-bottom: 20px;">MUN / Forum Kulübü Bilgi ve Yönetim Paneli</p>
                 
@@ -4227,7 +4227,7 @@ body.ui-modern.ui-fresh #main-sidebar {
             </div>
 
             <div id="register-section" class="hidden">
-                <img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2715%27%20fill=%27%23b91c1c%27/%3E%3Cg%20fill=%27none%27%20stroke=%27%23fff%27%20stroke-width=%272.4%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%2732%27%20cy=%2733%27%20r=%2715%27/%3E%3Cellipse%20cx=%2732%27%20cy=%2733%27%20rx=%276%27%20ry=%2715%27/%3E%3Cpath%20d=%27M17%2033H47M19.5%2025H44.5M19.5%2041H44.5%27/%3E%3C/g%3E%3Cg%20fill=%27%23fff%27%3E%3Ccircle%20cx=%2720%27%20cy=%2711%27%20r=%271.8%27/%3E%3Ccircle%20cx=%2732%27%20cy=%278%27%20r=%272.2%27/%3E%3Ccircle%20cx=%2744%27%20cy=%2711%27%20r=%271.8%27/%3E%3C/g%3E%3C/svg%3E" alt="BKV MUN" style="width: 96px; height: 96px; display: block; margin: 0 auto 14px auto; border-radius: 22px;">
+                <img src="Login Screen.png" alt="Logo" style="width: 350px; display: block; margin: 0 auto 15px auto; border-radius: 15px; max-width: 90%; height: auto;" onerror="this.style.display='none';">
                 <h1 style="color: #9b1001; text-shadow: 2px 2px 4px rgba(255,255,255,0.9); margin-bottom: 5px;">YENİ KAYIT</h1>
                 <p style="color: #bd1402; margin-top: 0; font-size: 14px; text-shadow: 1px 1px 2px rgba(255,255,255,0.9); font-weight: bold; margin-bottom: 20px;">Kulübe katılmak için bilgilerinizi girin.</p>
                 
