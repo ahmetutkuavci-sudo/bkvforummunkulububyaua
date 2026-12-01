@@ -5369,6 +5369,52 @@ body.ui-modern.ui-fresh #main-sidebar {
 
             <!-- TAB 8: BARKOD VE SATIŞ -->
             <div id="tab-barcode" class="tab-content">
+
+                <!-- 📅 KULÜP TAKVİMİ (Firestore: club_calendar → mun_club_calendar) -->
+                <div class="card glass" id="kt-card" style="border: 1px solid rgba(209, 21, 2, 0.35); margin-bottom: 14px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                        <div>
+                            <h2 style="margin:0; color:#9b1001; border:none; padding:0;">📅 Kulüp Takvimi</h2>
+                            <p style="margin:4px 0 0; font-size:13px; opacity:.8;">Toplantı, konferans, oturum ve etkinlikleri takip edin; tek tıkla Google Takvim'e ekleyin. Eagle Ai'a «cuma 15.00'te toplantı ekle» diyerek de takvime etkinlik girebilirsiniz.</p>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="aero-btn" id="kt-ics-all" style="padding:9px 14px; font-weight:700;">⬇ Takvimi indir (.ics)</button>
+                            <button type="button" class="aero-btn btn-green admin-only" id="kt-new" style="padding:9px 14px; font-weight:800;">➕ Takvime Ekle</button>
+                        </div>
+                    </div>
+                    <div id="kt-err" style="display:none; margin-top:10px; font-size:12.5px; font-weight:700; color:#b91c1c;"></div>
+
+                    <div id="kt-form" class="admin-only" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid rgba(0,0,0,.1);">
+                        <h3 id="kt-form-title" style="margin:0 0 10px; border:none; padding:0; font-size:16px;">➕ Yeni Takvim Kaydı</h3>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;">
+                            <div style="grid-column:1/-1;"><label class="kt-lbl">Başlık *</label><input type="text" id="kt-f-title" class="aero-input" maxlength="120" placeholder="örn. Haftalık yönetim toplantısı" style="width:100%; box-sizing:border-box;"></div>
+                            <div><label class="kt-lbl">Tür</label><select id="kt-f-type" class="aero-input" style="width:100%; box-sizing:border-box;"></select></div>
+                            <div><label class="kt-lbl">Tarih *</label><input type="date" id="kt-f-date" class="aero-input" style="width:100%; box-sizing:border-box;"></div>
+                            <div><label class="kt-lbl">Başlangıç saati</label><input type="time" id="kt-f-start" class="aero-input" style="width:100%; box-sizing:border-box;"></div>
+                            <div><label class="kt-lbl">Bitiş saati</label><input type="time" id="kt-f-end" class="aero-input" style="width:100%; box-sizing:border-box;"></div>
+                            <div style="grid-column:1/-1;"><label class="kt-lbl">Yer</label><input type="text" id="kt-f-place" class="aero-input" maxlength="100" placeholder="örn. Konferans salonu" style="width:100%; box-sizing:border-box;"></div>
+                            <div style="grid-column:1/-1;"><label class="kt-lbl">Açıklama</label><textarea id="kt-f-desc" class="aero-input" rows="3" maxlength="600" placeholder="Gündem, hazırlık notları…" style="width:100%; box-sizing:border-box;"></textarea></div>
+                        </div>
+                        <div class="kt-hint" style="margin-top:6px;">Saat girmezseniz kayıt «tüm gün» olarak eklenir.</div>
+                        <div id="kt-f-msg" style="margin-top:8px; font-size:13px; font-weight:700; display:none;"></div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                            <button type="button" class="aero-btn btn-green" id="kt-save" style="padding:10px 18px; font-weight:800;">💾 Kaydet</button>
+                            <button type="button" class="aero-btn" id="kt-cancel" style="padding:10px 18px;">✖ Vazgeç</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
+                        <button type="button" class="aero-btn" id="kt-prev" style="padding:6px 14px; font-weight:800;">‹</button>
+                        <b id="kt-title" style="min-width:150px; text-align:center; color:#9b1001; font-size:16px;"></b>
+                        <button type="button" class="aero-btn" id="kt-next" style="padding:6px 14px; font-weight:800;">›</button>
+                        <button type="button" class="aero-btn" id="kt-today" style="padding:6px 12px; font-weight:700;">Bugün</button>
+                    </div>
+                    <div class="kt-layout">
+                        <div id="kt-grid" class="kt-grid"></div>
+                        <div id="kt-side" class="kt-side"></div>
+                    </div>
+                </div>
+
                 <!-- 🎟️ ETKİNLİK BİLETLERİ & ÖDEME TAKİBİ -->
                 <div class="card glass" style="border: 1px solid rgba(209, 21, 2, 0.35); margin-bottom: 14px;">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -14714,9 +14760,9 @@ var MARUL_SYSTEM_MEMBER = 'Sen "Eagle Ai"sin (eski adların Marul Ai ve EcoMind 
 // ============================================================
 // ARAÇ KURALLARI — Role göre dinamik seçim
 // ============================================================
-var MARUL_RULES_ADMIN = "\n\nARAÇ KURALLARI (YÖNETİCİ):\n- Yoklama: tüm öğrencilere toplu kayıt → take_attendance (varsayılan durum + istisnalar). Sadece adı geçen birkaç öğrencinin durumunu değiştirmek → update_attendance (diğerlerine DOKUNMAZ). Yoklama YALNIZCA öğrenciler içindir; öğretmen/yönetici yoklaması alınmaz.\n- GÖREV TAMAMLAMA: «görevi tamamlandı işaretle / yapıldı / bitti» denince MUTLAKA complete_task çağır (MEVCUT görevi işaretler). Bunun için ASLA add_task veya auto_assign_tasks çağırma, yeni/kopya görev oluşturma. «Hepsini tamamla» → complete_task {all_open:true}. Geri almak için done:false.\n- Yeni görev YALNIZCA kullanıcı açıkça yeni bir görev eklenmesini isterse add_task / auto_assign_tasks ile eklenir.\n- Görev değiştir → edit_task, görev sil → delete_task, kopya/tekrarlayan görevleri temizle → remove_duplicate_tasks.\n- Ortak not defteri: not ekle → add_note, düzenle → edit_note, sil → delete_note. Alınacaklar listesi: ekle → add_shopping_item (miktar yoksa 1, fiyat yoksa 0; fiyat 0 ise bunu söyle), sil → delete_shopping_item.\n- Görev/not/ürün adı eşleşmez ya da birden fazla eşleşirse araç hata döner: tahmin etme, kullanıcıya hangisini kastettiğini sor.\n- Araç sonucu {cancelled:true} ise «işlem iptal edildi» de.\n- Araç sonucu {error:...} ise hatayı kısaca ve dürüstçe söyle; işlemin yapıldığını İDDİA ETME.\n- Yalnızca araç sonucunda ok:true görürsen «yapıldı» de; araç çağırmadan «yaptım» deme.\n- Eksik bilgi varsa makul varsayım yap (tarih yoksa bugün).\n- HATIRLATICI: «her Perşembe bana hatırlat», «yarın 09:00 da herkese duyur», «Cuma günleri yöneticilere yoklamayı hatırlat» gibi ZAMANLI mesaj isteklerinde create_reminder çağır (recurrence: once/daily/weekly; weekly için days: 0=Pazar,1=Pazartesi,2=Salı,3=Çarşamba,4=Perşembe,5=Cuma,6=Cumartesi; target: me=kullanıcının kendisi (varsayılan), admins=tüm yöneticiler, all=tüm kulüp ya da üye adı). Saat verilmediyse önce sor. Listele → list_reminders, iptal → delete_reminder. Aynı hatırlatıcıyı ASLA iki kez kurma (bir istek = tek create_reminder). Aynı adda birden fazla hatırlatıcı varsa kendin seçme: delete_reminder «birden fazla eşleşti» dönerse adayları numaralı göster ve kullanıcıya hangisini sileyim diye SOR, cevabına göre delete_reminder'ı number ile çağır; kopya temizliği (remove_duplicate_reminders) yalnızca kullanıcı isterse; araç sonucunda ok:true görmeden «sildim/temizledim» deme. Zamanı gelince Eagle Ai adına gelen kutusuna mesaj düşer. Araç sonucundaki uyari alanını kullanıcıya dürüstçe aktar (mesaj sunucudan değil panel üzerinden gider). ASLA «hatırlatma özelliğim yok» deme.\n- ÇOKLU SORUMLU: bir göreve birden fazla kişi atanabilir → add_task için assignees dizisi, mevcut görevin sorumlularını değiştirmek için edit_task new_assignees dizisi (liste sorumluların TAMAMIDIR). Görev tek ortak tamamlanma durumuna sahiptir; atanan kişilerden herhangi biri işaretleyebilir.";
+var MARUL_RULES_ADMIN = "\n\nARAÇ KURALLARI (YÖNETİCİ):\n- Takvim: takvime kayıt ekle → add_calendar_event (başlık+tarih zorunlu, saat varsa ekle), sil → delete_calendar_event, listele/«ne var» → list_calendar_events. Kayıt eklenince dönen google_takvim_linkini kullanıcıya «Google Takvim\'ine ekle» bağlantısı olarak ver.\n- Yoklama: tüm öğrencilere toplu kayıt → take_attendance (varsayılan durum + istisnalar). Sadece adı geçen birkaç öğrencinin durumunu değiştirmek → update_attendance (diğerlerine DOKUNMAZ). Yoklama YALNIZCA öğrenciler içindir; öğretmen/yönetici yoklaması alınmaz.\n- GÖREV TAMAMLAMA: «görevi tamamlandı işaretle / yapıldı / bitti» denince MUTLAKA complete_task çağır (MEVCUT görevi işaretler). Bunun için ASLA add_task veya auto_assign_tasks çağırma, yeni/kopya görev oluşturma. «Hepsini tamamla» → complete_task {all_open:true}. Geri almak için done:false.\n- Yeni görev YALNIZCA kullanıcı açıkça yeni bir görev eklenmesini isterse add_task / auto_assign_tasks ile eklenir.\n- Görev değiştir → edit_task, görev sil → delete_task, kopya/tekrarlayan görevleri temizle → remove_duplicate_tasks.\n- Ortak not defteri: not ekle → add_note, düzenle → edit_note, sil → delete_note. Alınacaklar listesi: ekle → add_shopping_item (miktar yoksa 1, fiyat yoksa 0; fiyat 0 ise bunu söyle), sil → delete_shopping_item.\n- Görev/not/ürün adı eşleşmez ya da birden fazla eşleşirse araç hata döner: tahmin etme, kullanıcıya hangisini kastettiğini sor.\n- Araç sonucu {cancelled:true} ise «işlem iptal edildi» de.\n- Araç sonucu {error:...} ise hatayı kısaca ve dürüstçe söyle; işlemin yapıldığını İDDİA ETME.\n- Yalnızca araç sonucunda ok:true görürsen «yapıldı» de; araç çağırmadan «yaptım» deme.\n- Eksik bilgi varsa makul varsayım yap (tarih yoksa bugün).\n- HATIRLATICI: «her Perşembe bana hatırlat», «yarın 09:00 da herkese duyur», «Cuma günleri yöneticilere yoklamayı hatırlat» gibi ZAMANLI mesaj isteklerinde create_reminder çağır (recurrence: once/daily/weekly; weekly için days: 0=Pazar,1=Pazartesi,2=Salı,3=Çarşamba,4=Perşembe,5=Cuma,6=Cumartesi; target: me=kullanıcının kendisi (varsayılan), admins=tüm yöneticiler, all=tüm kulüp ya da üye adı). Saat verilmediyse önce sor. Listele → list_reminders, iptal → delete_reminder. Aynı hatırlatıcıyı ASLA iki kez kurma (bir istek = tek create_reminder). Aynı adda birden fazla hatırlatıcı varsa kendin seçme: delete_reminder «birden fazla eşleşti» dönerse adayları numaralı göster ve kullanıcıya hangisini sileyim diye SOR, cevabına göre delete_reminder'ı number ile çağır; kopya temizliği (remove_duplicate_reminders) yalnızca kullanıcı isterse; araç sonucunda ok:true görmeden «sildim/temizledim» deme. Zamanı gelince Eagle Ai adına gelen kutusuna mesaj düşer. Araç sonucundaki uyari alanını kullanıcıya dürüstçe aktar (mesaj sunucudan değil panel üzerinden gider). ASLA «hatırlatma özelliğim yok» deme.\n- ÇOKLU SORUMLU: bir göreve birden fazla kişi atanabilir → add_task için assignees dizisi, mevcut görevin sorumlularını değiştirmek için edit_task new_assignees dizisi (liste sorumluların TAMAMIDIR). Görev tek ortak tamamlanma durumuna sahiptir; atanan kişilerden herhangi biri işaretleyebilir.";
 
-var MARUL_RULES_MEMBER = "\n\nARAÇ KURALLARI (STANDART ÜYE / ÖĞRENCİ):\n- Yapabildiklerin: ortak not defterine not eklemek (add_note), alınacaklar listesine ürün eklemek (add_shopping_item), SANA DAHA ÖNCE YÖNETİCİ TARAFINDAN ATANMIŞ görevleri BUGÜN için tamamlandı işaretlemek (complete_task).\n- KESİNLİKLE YAPAMADIKLARIN (GÖREV ATAMA/EKLEME YASAKTIR): Bir öğrencinin kendine dahi olsa görev atama veya görev oluşturma yetkisi YOKTUR. Kullanıcı «bana görev ata», «kendime görev ekle», «şu görevi bana ata», «bana iş ver» derse KESİNLİKLE reddet ve direkt şu cevabı ver: «Sen yönetici değilsin, görev atama veya görev oluşturma yetkin bulunmuyor. Görev atama yetkisi yalnızca kulüp yöneticilerine (Danışman Öğretmen / Kurucu / Yönetim Kurulu) aittir. Bir göreve talipsen lütfen kulüp yöneticine başvur.» Asla görev oluşturmaya çalışma, sana add_task aracı verilmemiştir.\n- DİĞER YAPAMADIKLARIN (yalnızca yöneticilere açık): yoklama almak/güncellemek, başkasının görevini işaretlemek, görev düzenlemek/silmek, not düzenlemek/silmek, listeden ürün silmek. Bunlar yalnızca yöneticilere açıktır.\n- GÖREV TAMAMLAMA: «görevi tamamla / yaptım» denince complete_task çağır.\n- Araç {error:...} dönerse nedenini kısaca söyle; yapıldığını iddia etme. Yalnızca ok:true görürsen «yapıldı» de.\n- Sistem kilitliyse veya işlem saati dışındaysa üye işlemleri yapılamaz; araç bunu bildirir.\n- HATIRLATICI: kullanıcı KENDİNE zamanlı hatırlatma isterse create_reminder çağır (target me; başkasına/herkese kurulamaz), listele → list_reminders, iptal → delete_reminder (aynı adlıysa hangisini diye sor, number ile sil), toplu kopya temizliği → remove_duplicate_reminders. Aynı hatırlatıcıyı iki kez kurma. Saat verilmediyse sor. Araç sonucundaki uyari alanını dürüstçe aktar.";
+var MARUL_RULES_MEMBER = "\n\nARAÇ KURALLARI (STANDART ÜYE / ÖĞRENCİ):\n- Takvim: kulüp takvimini okuyabilirsin (list_calendar_events: «bu hafta ne var» vb.); takvime kayıt ekleme/silme yalnızca yöneticidedir.\n- Yapabildiklerin: ortak not defterine not eklemek (add_note), alınacaklar listesine ürün eklemek (add_shopping_item), SANA DAHA ÖNCE YÖNETİCİ TARAFINDAN ATANMIŞ görevleri BUGÜN için tamamlandı işaretlemek (complete_task).\n- KESİNLİKLE YAPAMADIKLARIN (GÖREV ATAMA/EKLEME YASAKTIR): Bir öğrencinin kendine dahi olsa görev atama veya görev oluşturma yetkisi YOKTUR. Kullanıcı «bana görev ata», «kendime görev ekle», «şu görevi bana ata», «bana iş ver» derse KESİNLİKLE reddet ve direkt şu cevabı ver: «Sen yönetici değilsin, görev atama veya görev oluşturma yetkin bulunmuyor. Görev atama yetkisi yalnızca kulüp yöneticilerine (Danışman Öğretmen / Kurucu / Yönetim Kurulu) aittir. Bir göreve talipsen lütfen kulüp yöneticine başvur.» Asla görev oluşturmaya çalışma, sana add_task aracı verilmemiştir.\n- DİĞER YAPAMADIKLARIN (yalnızca yöneticilere açık): yoklama almak/güncellemek, başkasının görevini işaretlemek, görev düzenlemek/silmek, not düzenlemek/silmek, listeden ürün silmek. Bunlar yalnızca yöneticilere açıktır.\n- GÖREV TAMAMLAMA: «görevi tamamla / yaptım» denince complete_task çağır.\n- Araç {error:...} dönerse nedenini kısaca söyle; yapıldığını iddia etme. Yalnızca ok:true görürsen «yapıldı» de.\n- Sistem kilitliyse veya işlem saati dışındaysa üye işlemleri yapılamaz; araç bunu bildirir.\n- HATIRLATICI: kullanıcı KENDİNE zamanlı hatırlatma isterse create_reminder çağır (target me; başkasına/herkese kurulamaz), listele → list_reminders, iptal → delete_reminder (aynı adlıysa hangisini diye sor, number ile sil), toplu kopya temizliği → remove_duplicate_reminders. Aynı hatırlatıcıyı iki kez kurma. Saat verilmediyse sor. Araç sonucundaki uyari alanını dürüstçe aktar.";
 
 var marulLast = 0, marulHistory = [];
 // 🦅 Eagle Ai — kullanıcıya özel, şifreli bulut sohbet geçmişi (Firestore: ecomind_chats)
@@ -15514,11 +15560,14 @@ function marulTools(){
     marulTool('add_shopping_item','Alınacaklar (alışveriş) listesine ürün ekler. Miktar verilmezse 1, birim fiyat verilmezse 0 kullan.',{name:{type:'string',description:'Ürün adı'},quantity:{type:'number',description:'Miktar (varsayılan 1)'},unit_price:{type:'number',description:'Birim fiyat ₺ (varsayılan 0)'}},['name']),
     marulTool('send_message','Panelin gelen kutusuna ANLIK mesaj gönderir (kullanıcı adına). Kullanıcıya önce alıcı/konu/metni gösteren bir onay penceresi açar; onay gelmeden mesaj gitmez. Kullanıcı mesajı kabaca tarif ederse konuyu ve metni sen yaz. Birden fazla kişiye aynı anda gönderilebilir.',{audience:{type:'string',enum:['users','grade','admins','all'],description:'users=adı verilen kişi(ler) (varsayılan), grade=sınıf/şube, admins=tüm yöneticiler, all=tüm kulüp (yalnızca yönetici)'},recipients:{type:'array',items:{type:'string'},description:'audience=users için alıcı üye adları (birden fazla olabilir)'},grade:{type:'string',description:'audience=grade için sınıf/şube, örn. 10-A veya 9'},subject:{type:'string',description:'Mesaj konusu (kısa)'},body:{type:'string',description:'Mesaj metni (son hali; kullanıcının istediği üslupta)'}},['subject','body']),
     marulTool('create_reminder','Zamanlı hatırlatma mesajı kurar: belirlenen gün/saatte Eagle Ai adına gelen kutusuna otomatik mesaj düşer. «her Perşembe bana hatırlat», «yarın 09:00\'da yoklama hatırlat» gibi isteklerde kullan. Saat belirtilmediyse önce kullanıcıya sor.',{title:{type:'string',description:'Kısa konu başlığı, örn. Yoklama ve kazanım defteri'},text:{type:'string',description:'Mesaj metni (boşsa başlık kullanılır)'},recurrence:{type:'string',enum:['once','daily','weekly'],description:'once=tek sefer, daily=her gün, weekly=haftalık'},days:{type:'array',items:{type:'integer'},description:'Yalnızca weekly için günler: 0=Pazar,1=Pazartesi,2=Salı,3=Çarşamba,4=Perşembe,5=Cuma,6=Cumartesi'},time:{type:'string',description:'Saat HH:MM, örn. 09:00'},date:{type:'string',description:'Yalnızca once için tarih YYYY-MM-DD'},target:{type:'string',description:'me=kullanıcının kendisi (varsayılan), admins=tüm yöneticiler, all=tüm kulüp, ya da üye adı. Üye için yalnızca me kullanılabilir.'}},['title','recurrence','time']),
+    marulTool('list_calendar_events','Kulüp takvimindeki (toplantı, konferans, oturum, etkinlik) kayıtları listeler. «bu hafta ne var», «takvimde ne var», «yarın toplantı var mı» gibi sorularda kullan. Tarih verilmezse bugünden itibaren 60 gün gösterir.',{from:{type:'string',description:'Başlangıç tarihi YYYY-AA-GG (isteğe bağlı)'},to:{type:'string',description:'Bitiş tarihi YYYY-AA-GG (isteğe bağlı)'}}),
     marulTool('list_reminders','Kurulu aktif hatırlatıcıları listeler (yönetici hepsini, üye yalnızca kendisininkileri görür).',{}),
     marulTool('remove_duplicate_reminders','Birebir aynı (kopya) hatırlatıcıları bulur, en eskisini tutup fazlalıkları siler (onay ister). YALNIZCA kullanıcı «kopyaları temizle / fazlalıkları sil / her birinden bir tane kalsın» derse çağır. Kullanıcı belirli birini silmek istiyorsa BUNU ÇAĞIRMA, delete_reminder ile hangisini sileyim diye sor.',{}),
     marulTool('delete_reminder','Bir hatırlatıcıyı iptal eder/siler (onay ister).',{reminder:{type:'string',description:'Hatırlatıcının başlığı veya ayırt edici kısmı'},number:{type:'integer',description:'list_reminders veya «birden fazla eşleşti» cevabındaki hatırlatıcı numarası (no). Kullanıcı hangisini seçtiyse onun numarası.'}}),
     marulTool('complete_task','MEVCUT görev(ler)i tamamlandı olarak işaretler veya geri alır. “Görevi tamamlandı işaretle / yaptım / bitti” isteklerinde BU aracı kullan; yeni görev OLUŞTURMAZ. Standart üye yalnızca kendine atanmış görevleri ve yalnızca bugünü işaretleyebilir.',{task:{type:'string',description:'İşaretlenecek görevin metni (veya metninin ayırt edici kısmı)'},all_open:{type:'boolean',description:'true ise kapsamdaki tüm açık görevler işaretlenir (üyede: kendi görevleri)'},assignee:{type:'string',description:'Sadece yönetici: all_open ile birlikte belirli üyenin görevleri'},done:{type:'boolean',description:'true=tamamlandı (varsayılan), false=tamamlanmadı olarak geri al'},date:{type:'string',description:'YYYY-MM-DD, varsayılan bugün; sadece yönetici geçmiş tarih verebilir'}})  ];
   if(adm){
+    t.push(marulTool('add_calendar_event','Kulüp takvimine YENİ kayıt ekler (toplantı, konferans, münazara oturumu, eğitim, etkinlik). Eklemeden önce kullanıcıya onay penceresi açar. Tarihi bugünün tarihine göre hesapla (örn. «cuma» → önümüzdeki cuma) ve YYYY-AA-GG olarak ver. Saat verilmediyse start_time boş bırak (tüm gün). Başarılı olunca dönen google_takvim_linkini kullanıcıya ver ki Google Takvim\'ine de ekleyebilsin.',{title:{type:'string',description:'Kayıt başlığı'},date:{type:'string',description:'Tarih YYYY-AA-GG'},start_time:{type:'string',description:'Başlangıç saati SS:DD (24 saat), isteğe bağlı'},end_time:{type:'string',description:'Bitiş saati SS:DD, isteğe bağlı'},place:{type:'string',description:'Yer, isteğe bağlı'},description:{type:'string',description:'Açıklama/gündem, isteğe bağlı'},type:{type:'string',enum:['toplanti','konferans','oturum','egitim','etkinlik','diger'],description:'Kayıt türü (varsayılan toplanti)'}},['title','date']));
+    t.push(marulTool('delete_calendar_event','Takvimden bir kaydı siler (onay ister). Başlığın ayırt edici kısmını, mümkünse tarihi de ver.',{title:{type:'string',description:'Silinecek kaydın başlığı veya ayırt edici kısmı'},date:{type:'string',description:'Tarih YYYY-AA-GG (isteğe bağlı, birden fazla eşleşirse ayırt etmek için)'}},['title']));
     t.push(marulTool('add_task','YENİ bir görev ekler ve üyeye atar (yalnızca yönetici açıkça yeni görev isterse). Mevcut görevi tamamlamak için KULLANMA.',{text:{type:'string',description:'Görev açıklaması'},assignee:{type:'string',description:'Tek sorumlu üyenin adı (veya boş)'},assignees:{type:'array',items:{type:'string'},description:'BİRDEN FAZLA sorumlu üye adı (bir göreve birden çok kişi atanacaksa bunu kullan)'},due_date:{type:'string',description:'Son tarih YYYY-MM-DD (isteğe bağlı)'}},['text']));
     t.push(marulTool('take_attendance','Yoklamayı TÜM ÖĞRENCİLER için kaydeder: herkese default_status uygulanır, exceptions listesindekiler farklı işaretlenir. Öğretmen/yönetici yoklaması alınmaz. Sadece bir iki kişiyi değiştirmek için update_attendance kullan.',{date:{type:'string',description:'YYYY-MM-DD, verilmezse bugün; gelecek tarih olamaz'},default_status:{type:'string',enum:ST,description:'Tüm öğrencilere uygulanacak varsayılan durum'},exceptions:{type:'array',description:'Farklı durumda olan öğrenciler',items:{type:'object',properties:{name:S,status:{type:'string',enum:ST},note:S},required:['name','status']}}},['default_status']));
     t.push(marulTool('update_attendance','Yalnızca ADI VERİLEN öğrencilerin yoklama durumunu günceller; diğer öğrencilerin kaydına DOKUNMAZ. “Ali’yi gelmedi yap” gibi isteklerde kullan.',{date:{type:'string',description:'YYYY-MM-DD, verilmezse bugün'},updates:{type:'array',items:{type:'object',properties:{name:S,status:{type:'string',enum:ST},note:S},required:['name','status']}}},['updates']));
@@ -15725,7 +15774,7 @@ async function marulRunTool(name,a){
     return {ok:true,silinen:rp.item.title,mesaj:'Hatırlatıcı iptal edildi.'};
   }
   // 🔒 Yönetici-yalnız araçlar: model çağırsa bile üyeye asla çalışmaz
-  var ADMIN_ONLY=['add_task','take_attendance','update_attendance','auto_assign_tasks','edit_task','delete_task','remove_duplicate_tasks','edit_note','delete_note','delete_shopping_item','get_attendance_report','get_task_summary'];
+  var ADMIN_ONLY=['add_calendar_event','delete_calendar_event','add_task','take_attendance','update_attendance','auto_assign_tasks','edit_task','delete_task','remove_duplicate_tasks','edit_note','delete_note','delete_shopping_item','get_attendance_report','get_task_summary'];
   if(ADMIN_ONLY.indexOf(name)>-1 && !me.admin) return marulDeny(name);
   if(name==='get_attendance_report') return marulAttendanceReport(a.days,a.member_name);
   if(name==='get_task_summary') return marulTaskSummary(a.member_name);
@@ -15791,6 +15840,36 @@ async function marulRunTool(name,a){
     if(pr===0) r.uyari='Birim fiyat girilmedi (0 ₺).';
     if(same.length) r.uyari=(r.uyari?r.uyari+' ':'')+'Listede aynı isimde '+same.length+' kayıt zaten vardı; yenisi ayrı kalem olarak eklendi.';
     return r;
+  }
+  if(name==='list_calendar_events'){
+    if(typeof window.bkvCalList!=='function') return {error:'Takvim modülü hazır değil.'};
+    var cf=String(a.from||'').trim(), ct=String(a.to||'').trim();
+    if(cf&&!/^\d{4}-\d{2}-\d{2}$/.test(cf)) return {error:'Başlangıç tarihi YYYY-AA-GG olmalı.'};
+    if(ct&&!/^\d{4}-\d{2}-\d{2}$/.test(ct)) return {error:'Bitiş tarihi YYYY-AA-GG olmalı.'};
+    var cl=window.bkvCalList(cf,ct);
+    return {ok:true,adet:cl.length,kayitlar:cl.slice(0,40).map(function(e){return {baslik:e.title,tur:e.type,tarih:e.date,baslangic:e.start||'tüm gün',bitis:e.end||'',yer:e.place||'',aciklama:e.desc||''};})};
+  }
+  if(name==='add_calendar_event'){
+    if(!me.admin) return marulDeny(name);
+    if(typeof window.bkvCalAdd!=='function') return {error:'Takvim modülü hazır değil.'};
+    var ce={title:a.title,date:String(a.date||'').trim(),start:String(a.start_time||'').trim(),end:String(a.end_time||'').trim(),place:a.place,desc:a.description,type:a.type};
+    var cmsg='Takvime eklenecek:\n"'+String(ce.title||'').trim()+'"\n📅 '+ce.date.split('-').reverse().join('.')+(ce.start?'  🕒 '+ce.start+(ce.end?'–'+ce.end:''):'  (tüm gün)')+(ce.place?'\n📍 '+ce.place:'')+'\n\nOnaylıyor musun?';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(ce.date)) return {error:'Tarih YYYY-AA-GG biçiminde olmalı.'};
+    if(!String(ce.title||'').trim()) return {error:'Kayıt başlığı boş olamaz.'};
+    if(!(await marulConfirm(cmsg))) return {cancelled:true};
+    try{ var cr=await window.bkvCalAdd(ce); return {ok:true,baslik:cr.event.title,tarih:cr.event.date,saat:cr.event.start||'tüm gün',google_takvim_linki:cr.link,mesaj:'Takvime eklendi. Kullanıcı isterse google_takvim_linkine tıklayarak kendi Google Takvim\'ine de ekleyebilir.'}; }
+    catch(e){ return e.duplicate?{error:'Aynı başlık, tarih ve saatte kayıt zaten var; yenisi EKLENMEDİ.',duplicate:true}:{error:'Takvime eklenemedi: '+e.message}; }
+  }
+  if(name==='delete_calendar_event'){
+    if(!me.admin) return marulDeny(name);
+    if(typeof window.bkvCalFind!=='function') return {error:'Takvim modülü hazır değil.'};
+    var cm=window.bkvCalFind(a.title,String(a.date||'').trim());
+    if(!cm.length) return {error:'Bu başlıkta takvim kaydı bulunamadı.'};
+    if(cm.length>1) return {error:'Birden fazla kayıt eşleşti; hangisini kastettiğini kullanıcıya sor: '+cm.slice(0,8).map(function(e){return '"'+e.title+'" ('+e.date+(e.start?' '+e.start:'')+')';}).join(', ')};
+    var cd=cm[0];
+    if(!(await marulConfirm('Takvimden silinecek:\n"'+cd.title+'" ('+cd.date.split('-').reverse().join('.')+(cd.start?' '+cd.start:'')+')\n\nOnaylıyor musun?'))) return {cancelled:true};
+    try{ await window.bkvCalDelete(cd.id); }catch(e){ return {error:'Silinemedi: '+e.message}; }
+    return {ok:true,silinen:cd.title,mesaj:'Takvim kaydı silindi.'};
   }
   if(name==='complete_task') return await marulCompleteTask(a,me);
   if(name==='add_task'){
@@ -16294,7 +16373,7 @@ async function marulAsk(q,where,inputEl){
         for(var c=0;c<m.tool_calls.length;c++){
           var tc=m.tool_calls[c], args={}, res;
           try{args=JSON.parse(tc.function.arguments||'{}');}catch(e){}
-          var toolLabel={'get_weather':'🌤️ hava durumuna bakıyor','take_attendance':'📋 yoklama kaydediyor','add_task':'✅ görev ekliyor','auto_assign_tasks':'🔄 görevleri dağıtıyor','get_attendance_report':'📊 rapor hazırlıyor','get_task_summary':'📝 görev özeti hazırlıyor','complete_task':'✅ görevi işaretliyor','update_attendance':'📋 yoklamayı güncelliyor','edit_task':'✏️ görevi düzenliyor','delete_task':'🗑️ görevi siliyor','remove_duplicate_tasks':'🧹 kopya görevleri temizliyor','send_message':'✉️ mesaj hazırlıyor','add_note':'📝 not ekliyor','edit_note':'✏️ notu düzenliyor','delete_note':'🗑️ notu siliyor','add_shopping_item':'🛒 listeye ekliyor','delete_shopping_item':'🗑️ listeden siliyor','create_reminder':'⏰ hatırlatıcı kuruyor','list_reminders':'⏰ hatırlatıcılara bakıyor','delete_reminder':'🗑️ hatırlatıcıyı siliyor','remove_duplicate_reminders':'🧹 kopya hatırlatıcıları temizliyor'};
+          var toolLabel={'list_calendar_events':'📅 takvime bakıyor','add_calendar_event':'📅 takvime ekliyor','delete_calendar_event':'🗑️ takvimden siliyor','get_weather':'🌤️ hava durumuna bakıyor','take_attendance':'📋 yoklama kaydediyor','add_task':'✅ görev ekliyor','auto_assign_tasks':'🔄 görevleri dağıtıyor','get_attendance_report':'📊 rapor hazırlıyor','get_task_summary':'📝 görev özeti hazırlıyor','complete_task':'✅ görevi işaretliyor','update_attendance':'📋 yoklamayı güncelliyor','edit_task':'✏️ görevi düzenliyor','delete_task':'🗑️ görevi siliyor','remove_duplicate_tasks':'🧹 kopya görevleri temizliyor','send_message':'✉️ mesaj hazırlıyor','add_note':'📝 not ekliyor','edit_note':'✏️ notu düzenliyor','delete_note':'🗑️ notu siliyor','add_shopping_item':'🛒 listeye ekliyor','delete_shopping_item':'🗑️ listeden siliyor','create_reminder':'⏰ hatırlatıcı kuruyor','list_reminders':'⏰ hatırlatıcılara bakıyor','delete_reminder':'🗑️ hatırlatıcıyı siliyor','remove_duplicate_reminders':'🧹 kopya hatırlatıcıları temizliyor'};
           wait.textContent='🦅 '+(toolLabel[tc.function.name]||'işlem yapıyor')+'...';
           try{res=await marulRunTool(tc.function.name,args);}catch(e){res={error:'İşlem başarısız: '+e.message};}
           msgs.push({role:'tool',tool_call_id:tc.id,content:JSON.stringify(res).slice(0,4000)});
@@ -19198,6 +19277,227 @@ window.marulApplyImgGen();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.style.display === 'flex' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) closeOv(); });
   window.sertifikaDuzenleyiciAc = openOv;
   var eb = $('cert-open-btn'); if (eb) eb.onclick = openOv;
+})();
+</script>
+
+<style id="kt-style">
+.kt-lbl{display:block;font-size:12px;font-weight:700;color:#9b1001;margin-bottom:3px}
+.kt-hint{font-size:12px;opacity:.75}
+.kt-layout{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;align-items:flex-start}
+.kt-grid{flex:2 1 440px;min-width:0}
+.kt-side{flex:1 1 280px;min-width:0}
+.kt-dow,.kt-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.kt-dow div{text-align:center;font-size:12px;font-weight:800;color:#9b1001;padding:4px 0}
+.kt-c{min-height:78px;border:1px solid rgba(209,21,2,.18);border-radius:10px;background:rgba(255,255,255,.75);padding:4px 5px;cursor:pointer;overflow:hidden;transition:background .15s}
+.kt-c:hover{background:rgba(255,235,232,.95)}
+.kt-c.kt-o{background:transparent;border-color:transparent;cursor:default}
+.kt-c.kt-now{border:2px solid #bd1402}
+.kt-c.kt-sel{background:#ffe4e0;box-shadow:0 0 0 2px rgba(189,20,2,.35) inset}
+.kt-n{font-size:12px;font-weight:800;color:#5e1d1b}
+.kt-chip{display:block;margin-top:2px;padding:1px 5px;border-radius:6px;color:#fff;font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kt-more{font-size:10.5px;font-weight:800;color:#9b1001;margin-top:2px}
+.kt-sh{margin:0 0 8px;font-size:14px;font-weight:800;color:#9b1001}
+.kt-ev{border:1px solid rgba(209,21,2,.2);border-left-width:5px;border-radius:10px;background:rgba(255,255,255,.85);padding:8px 10px;margin-bottom:8px}
+.kt-et{font-weight:800;color:#3d1210;font-size:14px;word-break:break-word}
+.kt-em{font-size:12.5px;opacity:.85;margin-top:2px}
+.kt-ed{font-size:12.5px;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+.kt-ea{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.kt-ea a,.kt-ea button{font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;border:1px solid rgba(209,21,2,.4);background:#fff;color:#9b1001;cursor:pointer;text-decoration:none;font-family:inherit}
+.kt-ea a:hover,.kt-ea button:hover{background:#ffe4e0}
+.kt-empty{font-size:13px;opacity:.7;padding:6px 2px}
+@media (max-width:640px){
+  .kt-c{min-height:56px;padding:3px}
+  .kt-chip{display:inline-block;width:8px;height:8px;padding:0;margin:2px 1px 0 0;border-radius:50%;font-size:0}
+}
+</style>
+<script id="kt-script">
+(function () {
+  'use strict';
+  var COL = 'club_calendar';
+  var $ = function (id) { return document.getElementById(id); };
+  var TYPES = {
+    toplanti: ['👥 Toplantı', '#1565c0'], konferans: ['🏛️ Konferans', '#bd1402'], oturum: ['🎙️ Münazara / Oturum', '#6a1b9a'],
+    egitim: ['📚 Eğitim', '#ef6c00'], etkinlik: ['🎉 Etkinlik', '#2e7d32'], diger: ['📌 Diğer', '#546e7a']
+  };
+  var MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  var DOW = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+  var evs = [], cur = new Date(), editId = '', started = false, err = '';
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+  var parseISO = function (s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); };
+  var sel = iso(new Date());
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var isAdmin = function () { return sessionStorage.getItem('currentRole') === 'admin'; };
+  var curUser = function () { return sessionStorage.getItem('currentUser') || 'Kullanıcı'; };
+  var uid = function () { return 'kt' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+  var trDate = function (s) { var p = String(s).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : s; };
+  var ready = function () { return window.db && window.collection && window.onSnapshot && window.setDoc && window.doc && window.deleteDoc; };
+  function notify(m, t) { try { showNotification(m, t || 'info'); } catch (e) { alert(m); } }
+  function typeOf(e) { return TYPES[e.type] || TYPES.diger; }
+  function timeText(e) { return e.start ? (e.start + (e.end ? '–' + e.end : '')) : 'Tüm gün'; }
+  function addHour(t) { var p = t.split(':'), h = Math.min(23, +p[0] + 1); return pad(h) + ':' + (+p[0] >= 23 ? '59' : p[1]); }
+  function validate(o) {
+    var title = String(o.title || '').trim(); if (!title) return { error: 'Başlık boş olamaz.' };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(o.date || ''))) return { error: 'Tarih YYYY-AA-GG biçiminde olmalı.' };
+    var st = String(o.start || '').trim(), en = String(o.end || '').trim();
+    if (st && !/^([01]\d|2[0-3]):[0-5]\d$/.test(st)) return { error: 'Başlangıç saati SS:DD biçiminde olmalı.' };
+    if (en && !/^([01]\d|2[0-3]):[0-5]\d$/.test(en)) return { error: 'Bitiş saati SS:DD biçiminde olmalı.' };
+    if (en && !st) return { error: 'Bitiş saati için başlangıç saati de gerekli.' };
+    if (st && en && en <= st) return { error: 'Bitiş saati başlangıçtan sonra olmalı.' };
+    var tp = TYPES[o.type] ? o.type : 'diger';
+    return { rec: { title: title.slice(0, 120), type: tp, date: o.date, start: st, end: en, place: String(o.place || '').trim().slice(0, 100), desc: String(o.desc || '').trim().slice(0, 600) } };
+  }
+
+  /* ---------- Google Takvim / ICS ---------- */
+  function gcal(e) {
+    var d = e.date.replace(/-/g, ''), dates;
+    if (e.start) dates = d + 'T' + e.start.replace(':', '') + '00/' + d + 'T' + (e.end || addHour(e.start)).replace(':', '') + '00';
+    else dates = d + '/' + iso(new Date(parseISO(e.date).getTime() + 86400000)).replace(/-/g, '');
+    var q = function (k, v) { return v ? '&' + k + '=' + encodeURIComponent(v) : ''; };
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE' + q('text', e.title) + '&dates=' + dates + q('details', e.desc) + q('location', e.place) + '&ctz=Europe%2FIstanbul';
+  }
+  function icsEsc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+  function fold(l) { var o = [], b = l; while (b.length > 73) { o.push(b.slice(0, 73)); b = ' ' + b.slice(73); } o.push(b); return o.join('\r\n'); }
+  function ics(list) {
+    var now = new Date(), stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + 'Z';
+    var o = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BKV Forum Munazara Kulubu//Takvim//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:BKV Forum / Münazara Kulübü', 'X-WR-TIMEZONE:Europe/Istanbul',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/Istanbul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0300', 'TZOFFSETTO:+0300', 'TZNAME:+03', 'END:STANDARD', 'END:VTIMEZONE'];
+    list.forEach(function (e) {
+      var d = e.date.replace(/-/g, '');
+      o.push('BEGIN:VEVENT', 'UID:' + e.id + '@bkv-forum', 'DTSTAMP:' + stamp, 'SUMMARY:' + icsEsc(e.title));
+      if (e.start) { o.push('DTSTART;TZID=Europe/Istanbul:' + d + 'T' + e.start.replace(':', '') + '00', 'DTEND;TZID=Europe/Istanbul:' + d + 'T' + (e.end || addHour(e.start)).replace(':', '') + '00'); }
+      else { o.push('DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + iso(new Date(parseISO(e.date).getTime() + 86400000)).replace(/-/g, '')); }
+      if (e.place) o.push('LOCATION:' + icsEsc(e.place));
+      if (e.desc) o.push('DESCRIPTION:' + icsEsc(e.desc));
+      if (e.start) o.push('BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(e.title), 'END:VALARM');
+      o.push('END:VEVENT');
+    });
+    o.push('END:VCALENDAR');
+    return o.map(fold).join('\r\n') + '\r\n';
+  }
+  function dlICS(list, name) {
+    var b = new Blob([ics(list)], { type: 'text/calendar;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ---------- çizim ---------- */
+  function sorted(list) { return list.slice().sort(function (a, b) { return (a.date + (a.start || '00:00')).localeCompare(b.date + (b.start || '00:00')); }); }
+  function evHTML(e) {
+    var tp = typeOf(e), adm = isAdmin();
+    return '<div class="kt-ev" style="border-left-color:' + tp[1] + '"><div class="kt-et">' + esc(e.title) + '</div>' +
+      '<div class="kt-em">' + tp[0] + ' · 🗓️ ' + trDate(e.date) + ' · 🕒 ' + esc(timeText(e)) + (e.place ? ' · 📍 ' + esc(e.place) : '') + '</div>' +
+      (e.desc ? '<div class="kt-ed">' + esc(e.desc) + '</div>' : '') +
+      '<div class="kt-ea"><a href="' + esc(gcal(e)) + '" target="_blank" rel="noopener">📆 Google Takvim\'e ekle</a><button type="button" data-a="ics" data-id="' + esc(e.id) + '">⬇ .ics</button>' +
+      (adm ? '<button type="button" data-a="edit" data-id="' + esc(e.id) + '">✏️ Düzenle</button><button type="button" data-a="del" data-id="' + esc(e.id) + '">🗑️ Sil</button>' : '') + '</div></div>';
+  }
+  function render() {
+    if (!$('kt-grid')) return;
+    var errEl = $('kt-err'); errEl.style.display = err ? 'block' : 'none'; errEl.textContent = err;
+    var y = cur.getFullYear(), m = cur.getMonth(), off = (new Date(y, m, 1).getDay() + 6) % 7, dim = new Date(y, m + 1, 0).getDate(), cells = Math.ceil((off + dim) / 7) * 7, todayS = iso(new Date());
+    $('kt-title').textContent = MONTHS[m] + ' ' + y;
+    var by = {}; evs.forEach(function (e) { (by[e.date] = by[e.date] || []).push(e); });
+    var h = '<div class="kt-dow">' + DOW.map(function (d) { return '<div>' + d + '</div>'; }).join('') + '</div><div class="kt-days">';
+    for (var i = 0; i < cells; i++) {
+      var day = i - off + 1;
+      if (day < 1 || day > dim) { h += '<div class="kt-c kt-o"></div>'; continue; }
+      var ds = y + '-' + pad(m + 1) + '-' + pad(day), l = sorted(by[ds] || []);
+      h += '<div class="kt-c' + (ds === todayS ? ' kt-now' : '') + (ds === sel ? ' kt-sel' : '') + '" data-d="' + ds + '"><div class="kt-n">' + day + '</div>' +
+        l.slice(0, 2).map(function (e) { return '<span class="kt-chip" style="background:' + typeOf(e)[1] + '" title="' + esc(e.title) + '">' + esc((e.start ? e.start + ' ' : '') + e.title) + '</span>'; }).join('') +
+        (l.length > 2 ? '<div class="kt-more">+' + (l.length - 2) + ' daha</div>' : '') + '</div>';
+    }
+    $('kt-grid').innerHTML = h + '</div>';
+    var dayL = sorted(by[sel] || []), up = sorted(evs.filter(function (e) { return e.date >= todayS; })).slice(0, 6);
+    $('kt-side').innerHTML = '<div class="kt-sh">📌 ' + trDate(sel) + ' tarihli kayıtlar</div>' + (dayL.length ? dayL.map(evHTML).join('') : '<div class="kt-empty">Bu gün için kayıt yok.' + (isAdmin() ? ' «Takvime Ekle» ile oluşturabilirsiniz.' : '') + '</div>') +
+      '<div class="kt-sh" style="margin-top:14px">⏭ Yaklaşanlar</div>' + (up.length ? up.map(evHTML).join('') : '<div class="kt-empty">Yaklaşan kayıt yok.</div>');
+  }
+
+  /* ---------- Firestore ---------- */
+  function start() {
+    if (started) return;
+    if (sessionStorage.getItem('isUnlocked') !== 'true' || !ready()) return setTimeout(start, 800);
+    started = true;
+    try {
+      window.onSnapshot(window.collection(window.db, COL), function (snap) {
+        var a = []; snap.forEach(function (d) { var x = d.data(); if (x && x.id && x.date && x.title) a.push(x); });
+        evs = a; err = ''; render();
+      }, function (e) {
+        err = /permission/i.test(String(e && (e.code || e.message))) ? 'Firestore kuralları "' + (window.FS_PREFIX || '') + COL + '" koleksiyonuna izin vermiyor (Firebase Console > Firestore > Rules).' : 'Takvim okunamadı: ' + (e && e.message);
+        started = false; render();
+      });
+    } catch (e) { err = 'Takvim başlatılamadı: ' + e.message; started = false; render(); }
+  }
+  function put(rec) {
+    if (!ready()) return Promise.reject(new Error('Bulut bağlantısı hazır değil.'));
+    evs = evs.filter(function (x) { return x.id !== rec.id; }); evs.push(rec); render();
+    return window.setDoc(window.doc(window.db, COL, rec.id), rec);
+  }
+
+  /* ---------- Eagle Ai ve dış kullanım ---------- */
+  window.bkvCalGcalLink = gcal;
+  window.bkvCalList = function (from, to) {
+    var f = from || iso(new Date()), t = to || iso(new Date(Date.now() + 60 * 86400000));
+    return sorted(evs.filter(function (e) { return e.date >= f && e.date <= t; }));
+  };
+  window.bkvCalFind = function (title, date) {
+    var q = String(title || '').toLowerCase().trim();
+    return sorted(evs.filter(function (e) { return (!date || e.date === date) && (!q || e.title.toLowerCase().indexOf(q) > -1); }));
+  };
+  window.bkvCalAdd = async function (o) {
+    if (!isAdmin()) throw new Error('Takvime kayıt eklemek yalnızca yöneticilere açıktır.');
+    var v = validate(o); if (v.error) throw new Error(v.error);
+    var dup = evs.filter(function (e) { return e.date === v.rec.date && e.title.toLowerCase() === v.rec.title.toLowerCase() && (e.start || '') === v.rec.start; })[0];
+    if (dup) { var er = new Error('Aynı kayıt zaten var.'); er.duplicate = true; throw er; }
+    v.rec.id = uid(); v.rec.createdAt = Date.now(); v.rec.updatedAt = v.rec.createdAt; v.rec.createdBy = curUser();
+    await put(v.rec); return { event: v.rec, link: gcal(v.rec) };
+  };
+  window.bkvCalDelete = async function (id) {
+    if (!isAdmin()) throw new Error('Takvimden kayıt silmek yalnızca yöneticilere açıktır.');
+    evs = evs.filter(function (x) { return x.id !== id; }); render();
+    await window.deleteDoc(window.doc(window.db, COL, id));
+  };
+
+  /* ---------- form ve olaylar ---------- */
+  function fmsg(t, ok) { var el = $('kt-f-msg'); if (!t) { el.style.display = 'none'; return; } el.style.display = 'block'; el.style.color = ok ? '#15803d' : '#b91c1c'; el.textContent = t; }
+  function openForm(e) {
+    if (!isAdmin()) return;
+    editId = e ? e.id : '';
+    $('kt-form-title').textContent = e ? '✏️ Kaydı Düzenle' : '➕ Yeni Takvim Kaydı';
+    $('kt-f-title').value = e ? e.title : ''; $('kt-f-type').value = e ? e.type : 'toplanti'; $('kt-f-date').value = e ? e.date : sel;
+    $('kt-f-start').value = e ? e.start || '' : ''; $('kt-f-end').value = e ? e.end || '' : ''; $('kt-f-place').value = e ? e.place || '' : ''; $('kt-f-desc').value = e ? e.desc || '' : '';
+    fmsg(''); $('kt-form').style.display = 'block'; $('kt-f-title').focus();
+  }
+  function closeForm() { $('kt-form').style.display = 'none'; editId = ''; fmsg(''); }
+  async function save() {
+    if (!isAdmin()) return;
+    var v = validate({ title: $('kt-f-title').value, type: $('kt-f-type').value, date: $('kt-f-date').value, start: $('kt-f-start').value, end: $('kt-f-end').value, place: $('kt-f-place').value, desc: $('kt-f-desc').value });
+    if (v.error) return fmsg(v.error);
+    var old = evs.filter(function (x) { return x.id === editId; })[0], rec = Object.assign({}, old || {}, v.rec);
+    rec.id = editId || uid(); rec.updatedAt = Date.now(); if (!old) { rec.createdAt = rec.updatedAt; rec.createdBy = curUser(); }
+    try { await put(rec); sel = rec.date; cur = parseISO(rec.date); closeForm(); render(); notify('✅ Takvim kaydı kaydedildi.', 'success'); }
+    catch (e) { fmsg('Kaydedilemedi: ' + e.message); }
+  }
+  function bind() {
+    var g = $('kt-card'); if (!g || g.__kt) return; g.__kt = true;
+    $('kt-f-type').innerHTML = Object.keys(TYPES).map(function (k) { return '<option value="' + k + '">' + TYPES[k][0] + '</option>'; }).join('');
+    $('kt-prev').onclick = function () { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); render(); };
+    $('kt-next').onclick = function () { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); render(); };
+    $('kt-today').onclick = function () { cur = new Date(); sel = iso(cur); render(); };
+    $('kt-new').onclick = function () { openForm(null); };
+    $('kt-save').onclick = save; $('kt-cancel').onclick = closeForm;
+    $('kt-ics-all').onclick = function () { if (!evs.length) return notify('Takvimde kayıt yok.', 'info'); dlICS(sorted(evs), 'BKV_Forum_Takvim.ics'); };
+    $('kt-grid').addEventListener('click', function (e) { var c = e.target.closest('[data-d]'); if (c) { sel = c.getAttribute('data-d'); render(); } });
+    $('kt-side').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]'); if (!b) return;
+      var ev = evs.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0]; if (!ev) return;
+      var a = b.getAttribute('data-a');
+      if (a === 'ics') dlICS([ev], (ev.title || 'etkinlik').replace(/[^\wığüşöçİĞÜŞÖÇ-]+/g, '_') + '.ics');
+      else if (a === 'edit') openForm(ev);
+      else if (a === 'del' && confirm('"' + ev.title + '" takvimden silinsin mi?')) window.bkvCalDelete(ev.id).then(function () { notify('🗑️ Kayıt silindi.', 'info'); }).catch(function (x) { notify('Silinemedi: ' + x.message, 'error'); });
+    });
+    render(); start();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 </script>
 
