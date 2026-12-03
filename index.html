@@ -7430,7 +7430,7 @@ body.ui-modern.ui-fresh #main-sidebar {
             if (gradeBadge && roleBadge) {
                 if (isFounder) {
                     gradeBadge.style.display = 'none';
-                    roleBadge.innerText = "👑 Kurucu";
+                    roleBadge.innerText = "👑 Yazılım Sahibi";
                     roleBadge.style.background = "linear-gradient(to bottom, #ff2830, #ff000c)";
                     roleBadge.style.color = "#fff";
                 } else if (isAdmin) {
@@ -7510,7 +7510,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                 if (isFounder) {
                     // Resim 2'deki gibi Kurucu için sınıf rozeti gizlenir, tek başına turuncu Kurucu rozeti parlar
                     modernGradeBadge.style.display = 'none';
-                    modernRoleBadge.innerText = "👑 Kurucu";
+                    modernRoleBadge.innerText = "👑 Yazılım Sahibi";
                     modernRoleBadge.style.background = "#f50b15";
                 } else if (isAdmin) {
                     const isTeacher = grade.toLowerCase().includes('öğretmen');
@@ -7607,7 +7607,7 @@ body.ui-modern.ui-fresh #main-sidebar {
                             </select>
                         `;
                     } else {
-                        roleControlHtml = `<span style="font-size: 11px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 12px; font-weight: bold;">${roleText}${isKurucu ? ' (Kurucu)' : ''}</span>`;
+                        roleControlHtml = `<span style="font-size: 11px; background: rgba(0,0,0,0.1); padding: 4px 8px; border-radius: 12px; font-weight: bold;">${roleText}${isKurucu ? ' (Yazılım Sahibi)' : ''}</span>`;
                     }
 
                     let deleteHtml = (isAdmin && (!isKurucu || isSelf)) ?
