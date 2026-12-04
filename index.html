@@ -3890,7 +3890,7 @@ body.ui-modern.ui-fresh #main-sidebar {
     </script>
 
 
-    <script>try{var _v=localStorage.getItem('bkvUIVersion');if(_v==='modern'||_v==='classic'){document.body.classList.add('ui-'+_v);}else if(_v==='fresh'){document.body.classList.add('ui-modern','ui-fresh');}}catch(e){}</script>
+    <script>try{var _v=localStorage.getItem('bkvUIVersion');if(_v==='modern'){document.body.classList.add('ui-modern');}else{document.body.classList.add('ui-modern','ui-fresh');}}catch(e){}</script>
 
     <!-- Uygulama İçi Bildirim Toast Alanı -->
     <div id="app-toast-container"></div>
@@ -3958,9 +3958,6 @@ body.ui-modern.ui-fresh #main-sidebar {
                 </h3>
                 <p style="margin: 0 0 10px 0; font-size: 12px; opacity: 0.8;">Dilediğiniz temalar arasında isteğinizie göre geçiş yapın.</p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button class="aero-btn ui-version-btn" data-version="classic" onclick="switchUIVersion('classic')" style="flex: 1 1 180px; padding: 10px 12px; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; cursor: pointer;">
-                        <span>💎</span> <span>Fresh</span>
-                    </button>
                     <button class="aero-btn ui-version-btn" data-version="modern" onclick="switchUIVersion('modern')" style="flex: 1 1 180px; padding: 10px 12px; font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; cursor: pointer;">
                         <span>🚀</span> <span>Aviva</span>
                     </button>
@@ -6836,7 +6833,7 @@ body.ui-modern.ui-fresh #main-sidebar {
            🚀 AERO 2.0 DUAL-INTERFACE & KPI ENGINE
            ======================================================== */
         function switchUIVersion(version, showToast = true) {
-            if (version !== 'modern' && version !== 'classic' && version !== 'fresh') version = 'classic';
+            if (version !== 'modern') version = 'fresh';   // eski 'classic' (Fresh) görünümü kaldırıldı → Nova
             localStorage.setItem('bkvUIVersion', version);
             document.body.classList.remove('ui-classic', 'ui-modern', 'ui-fresh');
             if (version === 'fresh') document.body.classList.add('ui-modern', 'ui-fresh');   // Fresh = yan menü düzeni + giriş ekranı teması
@@ -6887,7 +6884,7 @@ body.ui-modern.ui-fresh #main-sidebar {
             }
 
             if (showToast) {
-                const label = version === 'fresh' ? '🌐 Nova' : (version === 'modern' ? '🚀 Aviva' : '💎 Fresh');
+                const label = version === 'modern' ? '🚀 Aviva' : '🌐 Nova';
                 if (typeof showNotification === 'function') {
                     showNotification(`Arayüz görünümü güncellendi: ${label}`, 'success');
                 }
@@ -6895,7 +6892,7 @@ body.ui-modern.ui-fresh #main-sidebar {
         }
 
         function loadUIVersion() {
-            const ver = localStorage.getItem('bkvUIVersion') || 'classic';
+            const ver = localStorage.getItem('bkvUIVersion') || 'fresh';
             switchUIVersion(ver, false);
         }
 
