@@ -1,9 +1,8 @@
 // BKV MUN & Forum Kulübü - PWA Service Worker (v1.0)
-const CACHE_NAME = 'bkv-mun-cache-v1';
+const CACHE_NAME = 'bkv-mun-cache-v2';
 const STATIC_ASSETS = [
     './',
-    'icon-192.png',
-    'icon-512.png',
+    'Logo.jpg',
     'manifest.json'
 ];
 

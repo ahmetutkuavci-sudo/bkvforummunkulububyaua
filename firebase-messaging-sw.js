@@ -11,8 +11,8 @@ self.addEventListener('push', function (event) {
   var title = d.title || 'BKV MUN Paneli';
   var opts = {
     body: d.body || 'Yeni mesajınız var.',
-    icon: 'logo.jpg',
-    badge: 'icon-192.png',
+    icon: 'Logo.jpg',
+    badge: 'Logo.jpg',
     data: { url: d.url || './' }
   };
   if (d.tag) opts.tag = d.tag;
